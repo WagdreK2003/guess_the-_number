@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Number</title>
+    <!-- Use Tailwind CSS for a responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styles for the game container */
+        .game-container {
+            background-color: #f7f7f7;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            max-width: 24rem;
+            width: 100%;
+        }
+        /* Style for the button */
+        .game-button {
+            transition: all 0.3s ease;
+        }
+        .game-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gray-200">
+
+    <div class="game-container text-center">
+        <h1 class="text-4xl font-bold text-gray-800 mb-4">Guess the Number!</h1>
+        <p class="text-lg text-gray-600 mb-6">I'm thinking of a number between 1 and 10.</p>
+        
+        <!-- User input and feedback area -->
+        <input 
+            type="number" 
+            id="user-guess" 
+            class="w-full p-4 mb-4 text-center text-2xl border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Enter your guess" 
+            min="1" 
+            max="10" 
+            autofocus
+        >
+        
+        <button 
+            id="submit-guess" 
+            class="game-button w-full py-3 bg-blue-600 text-white font-semibold text-lg rounded-lg shadow-md hover:bg-blue-700 transition"
+        >
+            Check Guess
+        </button>
+        
+        <p id="result-message" class="mt-6 text-xl font-medium text-gray-700 h-8"></p>
+        
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Generate a random number between 1 and 10
+            const secretNumber = Math.floor(Math.random() * 10) + 1;
+            console.log("Secret number for debugging:", secretNumber); // For development
+
+            const guessInput = document.getElementById('user-guess');
+            const submitButton = document.getElementById('submit-guess');
+            const resultMessage = document.getElementById('result-message');
+
+            function checkGuess() {
+                // Get the user's guess and convert it to a number
+                const userGuess = parseInt(guessInput.value, 10);
+
+                // Simple validation for a valid number within the range
+                if (isNaN(userGuess) || userGuess < 1 || userGuess > 10) {
+                    resultMessage.textContent = "Please enter a number between 1 and 10.";
+                    resultMessage.style.color = '#ef4444'; // red
+                    return;
+                }
+
+                // Game logic to compare the guess
+                if (userGuess === secretNumber) {
+                    resultMessage.textContent = `Right guess! The number was ${secretNumber}.`;
+                    resultMessage.style.color = '#16a34a'; // green
+                    submitButton.disabled = true; // Disable the button after a correct guess
+                    submitButton.textContent = "You won!";
+                    submitButton.style.backgroundColor = '#22c55e'; // green
+                } else if (userGuess < secretNumber) {
+                    resultMessage.textContent = "Your guess is less than the number.";
+                    resultMessage.style.color = '#f97316'; // orange
+                } else {
+                    resultMessage.textContent = "Your guess is more than the number.";
+                    resultMessage.style.color = '#f97316'; // orange
+                }
+            }
+
+            // Event listener for the button click
+            submitButton.addEventListener('click', checkGuess);
+
+            // Event listener for the "Enter" key press
+            guessInput.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    checkGuess();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
